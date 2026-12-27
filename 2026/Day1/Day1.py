@@ -5,7 +5,8 @@ def main():
 
     IDs = {}
     ValueIDs = []
-    total = 1
+    most_common = 1
+    least_common = 1
 
     for line in data:
         if line not in IDs:
@@ -25,9 +26,13 @@ def main():
             ValueIDs[i], ValueIDs[max_index] = ValueIDs[max_index], ValueIDs[i]
     
     for key in ValueIDs[:3]:
-        total *= int(key[0])
+        most_common *= int(key[0])
+    for key in ValueIDs[-3:]:
+        least_common *= int(key[0])
+
     
-    print(total)
+    print(most_common)
+    print(least_common)
     
 
 if __name__ == "__main__":
